@@ -59,7 +59,7 @@ Web
 Accounts (P4-04, optional: anonymous use is unchanged)
 - `accounts.py`: SQLite `dataccounts.db`. Magic-link sign-in (15 minute single-use token, 30 day session, both stored only as SHA-256 hashes) and saved history: game, draw, bets and outcome only, never serials, barcodes, photos or ticket text. Kept to 31 Dec of the year after it was saved; 500 entries a user; delete one entry or the whole account.
 - `limits.py`: sign-in mail limits (3 per email and 10 per connection an hour, 200 a day; `TOTO_LINK_PER_EMAIL`, `TOTO_LINK_PER_IP`, `TOTO_LINK_PER_DAY`).
-- `mailer.py`: sends the link through the Cloudflare Email Service from `login@zenqi.cc` (`TOTO_MAIL_FROM`; `CLOUDFLARE_EMAIL_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` in the environment). `TOTO_DEV_LINKS=1` logs the link instead when unconfigured (never the address).
+- `mailer.py`: sends the link through Resend from `login@noreply.zenqi.cc` (`TOTO_MAIL_FROM`; `RESEND_API_KEY` in the environment). `TOTO_DEV_LINKS=1` logs the link instead when unconfigured (never the address).
 - `account_routes.py`: `/api/auth/*`, `/api/me`, `/api/history`, `/api/account`. `web/account.js` is the browser client.
 
 Tools

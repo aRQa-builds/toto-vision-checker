@@ -15,7 +15,7 @@ _LLM context file. Dense. No fluff. Written for cold re-entry._
 - Results: after-draw capture of official page, 1 request + 1 retry, credited, "we do not own this data" (user's risk decision 2026-10-17). Screenshot/typing flow kept as fallback.
 - No iframe/CORS route: official page blocks framing.
 - Singapore Pools permission track DEFERRED by owner 2026-11-16 (P2-05 alias, P2-06 email, the permission, P2-04 backfill, paid tier/ads/Play). Do not chase or draft it until the owner reopens it. Still no money, no bulk backfill, no public stats while unpermitted.
-- Accounts (P4-04, optional): email magic link, server-side sessions, SQLite `data/accounts.db`; history = bets + outcome only, no serials/photos/ticket text, kept to 31 Dec of next year, user can delete. Sign-in mail via Cloudflare Email Service from login@zenqi.cc. Paid tier, ads, Play listing ON HOLD until permission.
+- Accounts (P4-04, optional): email magic link, server-side sessions, SQLite `data/accounts.db`; history = bets + outcome only, no serials/photos/ticket text, kept to 31 Dec of next year, user can delete. Sign-in mail via Resend from login@noreply.zenqi.cc. Paid tier, ads, Play listing ON HOLD until permission.
 
 ## Key Patterns
 - `toto.py`/`fourd.py` matchers; `parse.py` stdlib HTML parser; `ingest.py` capture.
@@ -60,7 +60,7 @@ Docs: docs/toto-4d-rules-reference.md, results-source-decision.md, ingest-schedu
 | 5 | P3-01 / P3-02 OCR + ticket parser | Vision OCR, photo parser | 🟢 | System 8-11 synthetic only |
 | 6 | P4-02 / P4-06 / P3-07 | Web checker, PWA, shared results from screenshots | 🟢 | Live at toto.zenqi.cc |
 | 7 | P4-09 / P4-10 | Manual entry, results screen reader | 🟢 | |
-| 8 | P4-04 accounts | Optional magic-link accounts, saved history | 🟡 | Owner: Cloudflare Email setup + two env vars on Grayskull |
+| 8 | P4-04 accounts | Optional magic-link accounts, saved history | 🟡 | Sender moved to Resend (7 Dec 2026, `89c0f2b`). Owner: confirm `noreply.zenqi.cc` Verified, create a Toto key, set `RESEND_API_KEY` on Grayskull, restart checker |
 | 9 | P5-01 stats | Owner-only descriptive stats | 🟢 | Public only after permission |
 | 10 | P6-15 Group TOTO / iTOTO | In v1: holder share, unit stake, OCR, reveal, web | 🟢 | Live since 17 Nov (checker restarted, typed Group TOTO and iTOTO tickets verified). Specimen text only: no real photo. Share is an unrounded float via `money()`; owner ruled 24 Nov that a share that is not a whole cent reads "You won about S$x" with "The official payout may differ by a few cents" (Singapore Pools may round, cl. 5.7). Live since 24 Nov (checker restarted) |
 | 11 | Testing phase | Higher photo limits | 🟢 | Renewed on Grayskull 24 Nov 2026 (4th renewal), on until 1 Dec 2026 11:10 local; decide renew or end then (`tools\testing-phase.ps1`) |

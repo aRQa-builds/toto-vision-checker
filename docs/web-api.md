@@ -246,10 +246,13 @@ Every POST and DELETE needs the header `X-Toto: 1` (CSRF guard). Audit lines on
 logger `toto.accounts` carry the user id only, never the address. History is
 purged at start and once a day.
 
-To switch on at Grayskull: onboard `zenqi.cc` for Cloudflare Email Sending
-(SPF/DKIM), create a token with "Email Sending: Edit", set
-`CLOUDFLARE_EMAIL_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for the service, then
-re-run `tools\setup-web.ps1`. Without them sign-in mail fails with a 503.
+Sign-in mail goes through Resend (owner decision 2026-12-07; Cloudflare Email
+Sending is Workers Paid only). To switch on at Grayskull: in Resend, confirm
+`noreply.zenqi.cc` is Verified (do not edit its DNS records), create an API key for
+Toto with Sending access restricted to that domain (not the ZenQi_Reset key), set
+`RESEND_API_KEY` for the service, then restart the checker (end the python process or
+`Start-ScheduledTask`). Sender is `login@noreply.zenqi.cc` (`TOTO_MAIL_FROM` overrides).
+Without the key sign-in mail fails with a 503. Never put the key in chat, a spec or a commit.
 
 ## Known limits
 - Grayskull off, asleep or rebooting = site down.
