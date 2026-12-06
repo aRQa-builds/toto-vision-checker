@@ -1,4 +1,4 @@
-"""Sign-in mail through Cloudflare Email Service (P4-04)."""
+"""Sign-in mail through Resend instead of Cloudflare Email Service (P4-04)."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 
 log = logging.getLogger("toto.mailer")
-ENDPOINT = "https://api.cloudflare.com/client/v4/accounts/{account}/email/sending/send"
+ENDPOINT = "https://api.resend.com/emails"
 SUBJECT = "Your TOTO Check sign-in link"
 BODY = ("Open this link to sign in to TOTO Check. It works once and expires in 15 minutes.\n\n{url}\n\n"
         "If you did not ask for this, ignore this email.")
@@ -31,36 +31,34 @@ def send_login_link(email: str, url: str, env=None, post=None) -> None:
     if env is None:
         env = os.environ
 
-    token = env.get("CLOUDFLARE_EMAIL_TOKEN")
-    account = env.get("CLOUDFLARE_ACCOUNT_ID")
+    key = env.get("RESEND_API_KEY")
 
-    if not token or not account:
+    if not key:
         if env.get("TOTO_DEV_LINKS") == "1":
             log.warning("DEV sign-in link: %s", url)
             return
         raise MailError("sign-in mail is not configured")
 
-    from_addr = env.get("TOTO_MAIL_FROM", "login@zenqi.cc")
+    from_addr = env.get("TOTO_MAIL_FROM", "login@noreply.zenqi.cc")
     body_dict = {
         "from": from_addr,
-        "to": email,
+        "to": [email],
         "subject": SUBJECT,
         "text": BODY.format(url=url)
     }
     body_bytes = json.dumps(body_dict).encode("utf-8")
 
     headers = {
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json"
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+        "User-Agent": "ZenQiTotoChecker/0.1 (+https://toto.zenqi.cc)"
     }
-
-    endpoint_url = ENDPOINT.format(account=account)
 
     if post is None:
         post = _post
 
     try:
-        status, text = post(endpoint_url, headers, body_bytes)
+        status, text = post(ENDPOINT, headers, body_bytes)
     except OSError as e:
         raise MailError(f"sign-in mail could not be sent ({type(e).__name__})") from None
 
