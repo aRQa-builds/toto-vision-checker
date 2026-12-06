@@ -4,8 +4,8 @@ _Current work state. Updated every session close._
 ## Status
 - **Sprint**: 1, rules + matcher + results capture
 - **Phase**: Active build, capture live on Grayskull
-- **Last session**: 2026-11-24 (session 9, closed)
-- **Next session intent**: owner steps for accounts switch-on; confirm the new testing-phase expiry; owner pass on the unit-ticket share wording.
+- **Last session**: 2026-12-07 (session 10, closed)
+- **Next session intent**: owner steps for accounts switch-on on Resend (Verified domain, Toto key, `RESEND_API_KEY`, restart); testing phase ends 14 Dec 01:00 local.
 
 ## Current Task
 P2-07 gap catch-up landed (`3a8fc44`, `f158f43`). Friday catch-up fetches the lowest missing TOTO draw by number, one request per run. Draw 4233 recovered by hand 2026-11-16.
@@ -375,3 +375,42 @@ None.
 - Next: 1. Accounts switch-on (owner steps). 2. Testing phase decision 1 Dec. 3. Pull-or-skip of `.claude/commands/close.md` DIFF vs Coffee_Crew_HQ (unanswered).
 
 2026-11-24 | delegable: 1 of 2 | reasons: no-runner x1 | LOCAL: 1 · L1: 0 · L2: 0 (uncatalogued: 1) | lessons landed: 1
+
+
+## Session 10 close (2026-12-07)
+
+### Done
+- /open: HLQT OK, config sync clean, 18 weekly refresh sections OVERDUE 2 days in Coffee_Crew_HQ (none red, no proposal pending), handoffs 5 (0 open; 07 and 08 uncited only because of `HL-___` placeholders).
+- Testing phase renewed from this machine (6th renewal): on until Mon 14 Dec 2026 01:00 local. `data/` is git-ignored; Grayskull's own copy is not verified. LEAD DIRECT, no gated slice.
+- Email inventory across repos consolidated for Hannah: `Coffee_Crew_HQ/.refresh-proposals/2026-12-07-hannah-email-setup-inventory.md` (E1-E8), PENDING owner landing. Finding: Cloudflare Email Sending is Workers Paid only and the account is on Workers Free (Reset FRAME_M6, 2026-11-17), so Toto's planned sender could not work. LEAD DIRECT.
+- Owner decision: Toto sign-in mail moves to Resend on `noreply.zenqi.cc`, sender `login@noreply.zenqi.cc`.
+- P4-04-R Resend mailer (`specs/p4-04-resend-mailer.md`, spec and red test `9d1a583`, fix `89c0f2b`, docs and brain `54c4f2d`). First run: both attempts REFUSED by the too-many-deletions guard (`handoff-12`, a guard false positive). Re-run with `--max-deletions 14`: Hand attempt 1, gate green. `uncatalogued`. Gate `py -3 -m pytest tests/test_mailer.py -q` 8 passed; full suite 662 passed.
+
+### Tally
+LOCAL 1 (P4-04-R, on the re-run; the two refused runs are guard false positives, not gate failures, and not counted as attempts) · L1 0 · L2 0 · LEAD DIRECT 2 (testing-phase renewal, email inventory) · SPEC FAULT 0 · RESOURCE FAULT 0. Hand lessons landed: 0 (no correction; the refusal was a Lead flag omission, see Discoveries).
+`Delegable: 1 of 1`.
+Escalation: LOCAL 1 · L1 0 · L2 0 (uncatalogued 1).
+
+### Blocked
+| Type | What |
+| --- | --- |
+| input | Accounts switch-on on Resend: confirm `noreply.zenqi.cc` Verified (no DNS edits), create a Toto key (Sending access, that domain only, not the Reset key), set `RESEND_API_KEY` on Grayskull, restart the checker, test one real sign-in. |
+| decision | Testing phase ends 14 Dec 01:00 local: renew or end. Check Grayskull's own `data/testing_phase.json` matches. |
+| decision | Land the Hannah email-inventory proposal (owner-landed). |
+
+### Next
+1. Accounts switch-on (owner steps above). 2. Testing-phase decision before 14 Dec. 3. Land the Hannah proposal and note the E1 code slice as done.
+
+### Merged
+None (work on `main`; regression pass y at 662; real test exercised n, no live Resend send yet). Not pushed to the public remote.
+
+### Deployed
+None. The live checker still runs the Cloudflare mailer until restarted.
+
+### Discoveries
+- `MISS` (process): the first `/run` omitted `--max-deletions`, so the guard refused two correct-shaped replies. A spec that rewrites more than 6 lines needs `--max-deletions N` from the first run (already in root CLAUDE.md). Not a Hand lesson.
+- `MISS` (process): the 5 Nov / s2 plan assumed Cloudflare Email Sending was available; a read of ZenQi_Reset FRAME_M6 would have shown the Workers Paid limit. Read sibling repos' provider decisions before writing switch-on steps.
+- `SCOPE`: PROJECT_BRAIN says the live capture contact is a different address until P2-05, while docs and run scripts name `results@zenqi.cc`. Not reconciled (deferred track).
+- `SCOPE`: Hand wrote the mailer docstring as "Resend instead of Cloudflare Email Service"; harmless, left.
+
+2026-12-07 | delegable: 1 of 1 | reasons: none | LOCAL: 1 · L1: 0 · L2: 0 (uncatalogued: 1) | lessons landed: 0

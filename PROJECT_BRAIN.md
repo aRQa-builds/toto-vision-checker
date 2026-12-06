@@ -7,7 +7,7 @@ _LLM context file. Dense. No fluff. Written for cold re-entry._
 - **Deploy**: toto.zenqi.cc LIVE since 22 Oct 2026 (Cloudflare Tunnel sakura-hud, served from Grayskull); capture runs on Grayskull (Win 11 64-bit, Task Scheduler).
 - **Home**: D:\SakuraHydra\HavenPalms\Toto_Vision_Checker (mirror: claude.ai project "Toto OCR Check").
 - **Remote**: https://github.com/aRQa-builds/toto-vision-checker (PUBLIC, `main`, since 2026-10-25). Ticket photos, captured Singapore Pools pages (`tests/fixtures/*.jpg`, `*.html`, `screens/`) and `data/` are git-ignored and stay local; never add them. Public repo: no secrets, no `.env`.
-- **Version**: v0.2 (matcher + capture + optional accounts, 659 pytest + 9 node tests).
+- **Version**: v0.2 (matcher + capture + optional accounts, 662 pytest + 9 node tests).
 
 ## Architecture Decisions
 - Toto Groups 1-4 priced only from published draw amounts; 5-7 fixed ($50/$25/$10), published value overrides (cascade).
@@ -16,6 +16,7 @@ _LLM context file. Dense. No fluff. Written for cold re-entry._
 - No iframe/CORS route: official page blocks framing.
 - Singapore Pools permission track DEFERRED by owner 2026-11-16 (P2-05 alias, P2-06 email, the permission, P2-04 backfill, paid tier/ads/Play). Do not chase or draft it until the owner reopens it. Still no money, no bulk backfill, no public stats while unpermitted.
 - Accounts (P4-04, optional): email magic link, server-side sessions, SQLite `data/accounts.db`; history = bets + outcome only, no serials/photos/ticket text, kept to 31 Dec of next year, user can delete. Sign-in mail via Resend from login@noreply.zenqi.cc. Paid tier, ads, Play listing ON HOLD until permission.
+- Mail provider (owner, 2026-12-07): Resend, not Cloudflare Email Service. Cloudflare Email Sending is Workers Paid only and the account is on Workers Free (every API call returned 401). Resend Free allows one sending domain, `noreply.zenqi.cc`, shared with ZenQi_Reset, so the sender is `login@noreply.zenqi.cc`. Toto needs its own Resend key (Sending access, that domain only), never the Reset key. Never edit that domain's DNS records. `urllib` must send an explicit User-Agent or Resend answers 403 (1010). Revisit Cloudflare only if the account moves to Workers Paid for another reason.
 
 ## Key Patterns
 - `toto.py`/`fourd.py` matchers; `parse.py` stdlib HTML parser; `ingest.py` capture.
